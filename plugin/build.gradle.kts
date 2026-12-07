@@ -2,16 +2,16 @@ import org.apache.tools.ant.filters.ReplaceTokens
 import org.jetbrains.intellij.platform.gradle.extensions.intellijPlatform
 
 plugins {
-    id("org.jetbrains.intellij.platform") version "2.13.1"
+    id("org.jetbrains.intellij.platform") version "2.20.1"
     id("java")
 }
 
 group = "com.attachme"
-version = "1.2.13"
+version = "1.2.14-SNAPSHOT"
 
 java {
     toolchain {
-        languageVersion.set(JavaLanguageVersion.of(21))
+        languageVersion.set(JavaLanguageVersion.of(25))
     }
 }
 
@@ -25,8 +25,10 @@ repositories {
 
 dependencies {
     intellijPlatform {
-        intellijIdea("2026.1")
+        intellijIdea("2026.3")
         bundledPlugin("com.intellij.java")
+        bundledModule("intellij.platform.debugger")
+        bundledModule("intellij.platform.debugger.impl")
     }
 }
 
@@ -37,8 +39,8 @@ dependencies {
 tasks {
     patchPluginXml {
         changeNotes.set("")
-        sinceBuild.set("261")
-        untilBuild.set("261.*")
+        sinceBuild.set("263")
+        untilBuild.set("263.*")
     }
 
     publishPlugin {
